@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Guía básica de APIs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --bg-card: #fafafa;
+        --border: #d1d5db;
+        --text: black;
+        --muted: #6b7280;
+        --accent: #0ea5e9;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        background: radial-gradient(circle at top, #f3f4f6 0, #ffffff 80%);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      header {
+        max-width: 854px;
+        margin: 0 auto;
+        padding: 1rem;
+        border-radius: 1.25rem;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(6px);
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 0;
+      }
+
+      .badge {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        padding: 0.15rem 0.45rem;
+        border-radius: 9999px;
+        background: #ffffff;
+      }
+
+      main {
+        padding: 2.5rem 0 3rem;
+      }
+
+      article {
+        background: linear-gradient(145deg, #ffffff, #fafafa);
+        border-radius: 1.25rem;
+        border: 1px solid var(--border);
+        padding: 2rem 1.6rem;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.04),
+          0 0 0 1px rgba(0, 0, 0, 0.04);
+      }
+
+      h1 {
+        font-size: 1.9rem;
+        margin-top: 0;
+        margin-bottom: 0.25rem;
+        color: #111827;
+      }
+
+      hr {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 1.5rem 0 1.75rem;
+      }
+
+      h2 {
+        font-size: 1.2rem;
+        margin-top: 1.8rem;
+        margin-bottom: 0.6rem;
+        position: relative;
+        color: #111827;
+      }
+
+      h2::before {
+        content: "";
+        position: absolute;
+        left: -0.9rem;
+        top: 0.5rem;
+        width: 4px;
+        height: 0.9rem;
+        border-radius: 999px;
+        background: var(--accent);
+      }
+
+      p {
+        margin: 0.4rem 0 0.8rem;
+        font-size: 0.97rem;
+      }
+
+      ul {
+        padding-left: 1.2rem;
+        margin: 0.2rem 0 0.8rem;
+        font-size: 0.97rem;
+      }
+
+      li {
+        margin-bottom: 0.2rem;
+      }
+
+      code {
+        font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+          "Courier New", monospace;
+        font-size: 0.87rem;
+        background: #f3f4f6;
+        padding: 0.1rem 0.3rem;
+        border-radius: 0.35rem;
+        border: 1px solid #e5e7eb;
+        color: #1f2937;
+      }
+
+      pre {
+        background: #f3f4f6;
+        border-radius: 0.8rem;
+        padding: 0.9rem 1rem;
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+        margin: 0.6rem 0 0.9rem;
+      }
+
+      pre code {
+        background: transparent;
+        border: none;
+        padding: 0;
+        display: block;
+        white-space: pre;
+        color: #1f2937;
+      }
+
+      em {
+        color: var(--muted);
+        font-style: italic;
+      }
+
+      strong {
+        color: #111827;
+      }
+
+      @media (max-width: 600px) {
+        article {
+          padding: 1.5rem 1.1rem;
+        }
+
+        h1 {
+          font-size: 1.6rem;
+        }
+
+        h2::before {
+          left: -0.6rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="container">
+        <article>
+          <h1>Introducción a las APIs</h1>
+
+          <hr />
+
+          <h2>1. ¿Qué es una API?</h2>
+          <p>
+            Una <strong>API (Application Programming Interface)</strong> es una
+            forma estructurada de permitir que dos programas se comuniquen entre
+            sí. En lugar de que una aplicación acceda directamente a la base de
+            datos de otra, le pide información de forma controlada a través de
+            la API.
+          </p>
+          <p>
+            En el contexto web, una API suele ser un conjunto de URLs
+            (endpoints) que aceptan peticiones y devuelven datos, normalmente en
+            formato <strong>JSON</strong>.
+          </p>
+
+          <h2>2. ¿Por qué existen las APIs?</h2>
+          <p>Las APIs existen porque resuelven varios problemas a la vez:</p>
+          <ul>
+            <li>
+              Permiten que diferentes aplicaciones se conecten sin exponer todos
+              sus detalles internos.
+            </li>
+            <li>
+              Facilitan la reutilización de servicios: una API de pagos puede
+              ser usada por muchas tiendas online.
+            </li>
+            <li>
+              Separan la lógica de negocio de la interfaz: el backend expone una
+              API y varios frontends (web, móvil, otros sistemas) pueden
+              consumirla.
+            </li>
+          </ul>
+          <p>
+            Gracias a las APIs puedes, por ejemplo, ver el clima en una app,
+            iniciar sesión con Google o integrar un sistema de pagos sin
+            implementarlo desde cero.
+          </p>
+
+          <h2>3. Tipos de APIs (una mirada rápida)</h2>
+          <p>Podemos clasificar las APIs de varias formas:</p>
+          <ul>
+            <li>
+              <strong>Según quién las usa:</strong>
+              <ul>
+                <li>
+                  <strong>APIs públicas:</strong> abiertas a cualquiera
+                  (normalmente con registro).
+                </li>
+                <li>
+                  <strong>APIs privadas:</strong> solo para uso interno de una
+                  empresa.
+                </li>
+                <li>
+                  <strong>APIs de socios:</strong> accesibles para
+                  organizaciones específicas.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Según el estilo:</strong>
+              <ul>
+                <li>
+                  <strong>REST:</strong> las más comunes en la web moderna.
+                </li>
+                <li><strong>SOAP:</strong> más antiguas, basadas en XML.</li>
+                <li>
+                  <strong>GraphQL:</strong> consultas más flexibles y
+                  específicas.
+                </li>
+                <li>
+                  <strong>WebSockets:</strong> comunicación en tiempo real,
+                  bidireccional.
+                </li>
+              </ul>
+            </li>
+          </ul>
+          <p>
+            En esta guía nos centraremos en las <strong>APIs web REST</strong>,
+            que son las que normalmente consumirás.
+          </p>
+
+          <h2>4. APIs web y REST</h2>
+          <p>
+            Una <strong>API web</strong> típica expone recursos a través de
+            URLs. El estilo <strong>REST</strong> no es un estándar rígido, pero
+            propone una serie de buenas prácticas:
+          </p>
+          <ul>
+            <li>
+              Uso de <strong>métodos HTTP</strong>:
+              <ul>
+                <li><code>GET</code>: obtener información.</li>
+                <li><code>POST</code>: crear algo nuevo.</li>
+                <li>
+                  <code>PUT</code>/<code>PATCH</code>: actualizar recursos.
+                </li>
+                <li><code>DELETE</code>: eliminar recursos.</li>
+              </ul>
+            </li>
+            <li>
+              Identificar recursos con URLs claras:
+              <ul>
+                <li><code>/users</code> → colección de usuarios.</li>
+                <li><code>/users/1</code> → usuario con id <code>1</code>.</li>
+              </ul>
+            </li>
+            <li>
+              Ser <em>stateless</em>: cada petición debe incluir toda la
+              información necesaria; el servidor no depende del estado de
+              peticiones anteriores.
+            </li>
+          </ul>
+
+          <h2>5. JSON: el formato típico de las APIs</h2>
+          <p>
+            <strong>JSON (JavaScript Object Notation)</strong> es un formato de
+            texto ligero para intercambiar datos. Ejemplo:
+          </p>
+
+          <pre><code>{
+  "id": 1,
+  "nombre": "Ana",
+  "email": "ana@example.com"
+}</code></pre>
+          <p>Por eso muchas APIs modernas envían y reciben datos en JSON.</p>
+
+          <h2>6. Consumir una API</h2>
+          <p>
+            Una forma común de consumir una API es usando <code>fetch</code>:
+          </p>
+          <pre><code>fetch(<strong>"https://api.ejemplo.com/users"</strong>, {
+  <strong>method: "POST",</strong>
+  headers: {
+    "Content-Type": "application/json",
+    <strong>"Authorization": "Bearer YOUR_TOKEN_HERE"</strong>
+  },
+  <strong>body: {
+    "nombre": "María",
+    "email": "maria@example.com"
+  }</strong>
+})</code></pre>
+          <p>
+            Notese como en este ejemplo tenemos (1) un endpoint/url, (2) un
+            metodo POST para crear algo, (3) una autorizacion a traves de un
+            token y (4) un cuerpo en formato JSON.
+          </p>
+          <p>
+            ¿Qué esperaríamos? que en el caso de que el token este bien, los
+            datos en el json estan completos y no se perdio la conexion con el
+            servidor, la API responderá con un código de estado exitoso y
+            posiblemente con los datos del nuevo usuario creado.
+          </p>
+          <p>
+            Es así como crearíamos un usuario en nuestra base de datos. Que en
+            este caso estamos usando la tabla /users. Que es donde tenemos todos
+            los datos de los usuarios. En vez de tenerlo en un excel en una
+            computadora local, lo tenemos en una base de datos en la nube.
+          </p>
+
+          <p>
+            Es este metodo de crear, leer, modificar y eliminar datos muchas
+            veces se lo conoce como CRUD (Create, Read, Update, Delete).
+          </p>
+
+          <h2>7. Resumen</h2>
+          <p>
+            Las APIs son esenciales para la comunicación entre aplicaciones. Las
+            APIs web REST son las más comunes y utilizan HTTP para manejar
+            recursos a través de URLs y métodos estándar. JSON es el formato de
+            datos más utilizado.
+          </p>
+
+          <p>¿Qué es necesario que sepas para el lunes?:</p>
+          <ul>
+            <li>¿Qué es una API?</li>
+            <li>
+              URLs como endpoints, ejemplo, "https://medellin.com/gigolos" o
+              "https://medellin.com/putas", notese que es la misma base de datos
+              (URL) pero diferentes endpoints para diferentes tablas, una me
+              trae las putas y otra los gigolos.
+            </li>
+            <li>Metodos HTTP (GET, POST, PUT, DELETE)</li>
+            <li>JSON como formato de datos</li>
+            <li>TOKEN como método de autenticación</li>
+          </ul>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>
